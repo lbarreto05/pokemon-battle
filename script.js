@@ -8,7 +8,7 @@ const battleLog = document.getElementById("battle-log");
 const clearAll = document.getElementById("clear-all");
 
 //Handle form submission
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     //Normalize Pokemon names
@@ -28,5 +28,38 @@ form.addEventListener("submit", function(event) {
     //empty both inputs
     pokemon1.value = "";
     pokemon2.value = "";
+
+    // Retrieve Pokemon data
+    try {
+        const data1 = await getPokemon(name1);
+        const data2 = await getPokemon(name2);
+
+        message.textContent = "";
+
+        // Test API responses
+        console.log(data1);
+        console.log(data2);
+
+    } catch (error) {
+        if (error instanceof TypeError) {
+        message.textContent = "PokeAPI could not be reached.";
+        } else {
+            message.textContent = error.message;
+    }
+}
         
 });
+
+// Get data from PokeAPI
+async function getPokemon(name) {
+    const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+
+    //Check if pokemon found
+    if (!response.ok) {
+        throw new Error(`No Pokemon named ${name} could not be reached.`);
+    }
+    
+    return await response.json();
+}
+
+/*=======STATS AND WINNER========= */
