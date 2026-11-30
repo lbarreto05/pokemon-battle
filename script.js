@@ -36,20 +36,15 @@ form.addEventListener("submit", async function(event) {
 
         message.textContent = "";
 
-        // 1st Pokemon data
-        console.log(data1.name);
-        console.log(getTotalStats(data1));
-        console.log(getTypes(data1));
+        //Create battle card
+        const card = createBattle(data1, data2);
 
-        // 2nd Pokemon data
-        console.log(data2.name);
-        console.log(getTotalStats(data2));
-        console.log(getTypes(data2));
-
-        // Battle Result
-        console.log(getwinner(data1,data2));s
+        //Add battle to the Log
+        battleLog.appendChild(card);
 
     } catch (error) {
+        console.error(error);
+
         if (error instanceof TypeError) {
         message.textContent = "PokeAPI could not be reached.";
         } else {
@@ -109,19 +104,23 @@ function createPokemon(data,isWinner) {
 
     //Create sprite image
     const sprite = document.createElement("img");
-    sprite.setAttribute("src", data.sprite.front_default);
+    sprite.setAttribute("src", data.sprites.front_default);
     sprite.setAttribute("alt", data.name);
 
     //Create Pokemon Name
     const nameElement = document.createElement("h3");
-    nameElement.textContent = dataname;
+    nameElement.textContent = data.name;
 
     //Highlight Winner
     if (isWinner) {
-        nameElement.stylecolor = "green";
+        nameElement.style.color = "green";
     }
 
     //Create Pokemon Types
+    const types = document.createElement("p");
+    types.textContent = getTypes(data);
+
+    //Create Pokemon stats
     const stats = document.createElement("p");
     stats.textContent = `Total Stats: ${getTotalStats(data)}`;
 
@@ -135,3 +134,34 @@ function createPokemon(data,isWinner) {
 }
 
 //Create battle 
+function createBattle(data1,data2) {
+    const total1 = getTotalStats(data1);
+    const total2 = getTotalStats(data2);
+
+    //Create battle card
+    const card = document.createElement("div");
+    card.className = "battle-card";
+
+    //Create battle result
+    const result = document.createElement("h2");
+    result.className = "battle-result";
+    result.textContent = getwinner(data1,data2);
+
+    // Create container for both Pokemon
+    const container = document.createElement("div");
+    container.className = "pokemon-container";
+
+    // Create both Pokemon displays
+    const first = createPokemon(data1, total1 > total2);
+    const second = createPokemon(data2, total2 > total1);
+
+    // Add Pokemon to container
+    container.appendChild(first);
+    container.appendChild(second);
+
+    // Add elements to battle card
+    card.appendChild(result);
+    card.appendChild(container);
+
+    return card;
+}
