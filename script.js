@@ -66,6 +66,7 @@ async function getPokemon(name) {
         throw new Error(`No Pokemon named ${name} could not be reached.`);
     }
     
+
     return await response.json();
 }
 
