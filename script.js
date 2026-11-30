@@ -41,6 +41,9 @@ form.addEventListener("submit", async function(event) {
 
         //Add battle to the Log
         battleLog.appendChild(card);
+        
+        //Update battle Counter
+        updateCount()
 
     } catch (error) {
         console.error(error);
@@ -163,5 +166,37 @@ function createBattle(data1,data2) {
     card.appendChild(result);
     card.appendChild(container);
 
+    //Create Remove Button
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-button";
+    removeButton.textContent = "Remove";
+
+    //Handle Remove buttone Click
+    removeButton.addEventListener("click", function() {
+        card.remove();
+        updateCount();
+    });
+
+    //Add button to battle card
+    card.appendChild(removeButton);
+
     return card;
 }
+
+// Update battle counter
+function updateCount() {
+    const count = battleLog.children.length;
+
+    if (count === 1) {
+        battleCount.textContent = "1 battle";
+    } else {
+        battleCount.textContent = `${count} battles`;
+    }
+}
+
+//Handle Clear All button
+clearAll.addEventListener("click", function() {
+    battleLog.replaceChildren();
+    message.textContent = "";
+    updateCount();
+});
