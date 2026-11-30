@@ -36,9 +36,18 @@ form.addEventListener("submit", async function(event) {
 
         message.textContent = "";
 
-        // Test API responses
-        console.log(data1);
-        console.log(data2);
+        // 1st Pokemon data
+        console.log(data1.name);
+        console.log(getTotalStats(data1));
+        console.log(getTypes(data1));
+
+        // 2nd Pokemon data
+        console.log(data2.name);
+        console.log(getTotalStats(data2));
+        console.log(getTypes(data2));
+
+        // Battle Result
+        console.log(getwinner(data1,data2));s
 
     } catch (error) {
         if (error instanceof TypeError) {
@@ -63,3 +72,66 @@ async function getPokemon(name) {
 }
 
 /*=======STATS AND WINNER========= */
+//Calculate Total stats
+function getTotalStats(data) {
+    let total = 0
+
+    for (const stat of data.stats) {
+        total += stat.base_stat;
+    }
+    return total;
+}
+
+//Get all pokemon types
+function getTypes(data) {
+    return data.types.map(item => item.type.name).join(",");
+}
+
+//Determine Winner
+function getwinner(data1,data2) {
+    const total1 = getTotalStats(data1);
+    const total2 = getTotalStats(data2);
+
+    if (total1> total2) {
+        return `${data1.name} wins!`;
+    } else if (total2 > total1) {
+        return `${data2.name} wins!`;
+    } else {
+        return "It's a tie!";
+    }
+}
+
+/*======CREATING EVERYTHING FOR BATTLE=========== */
+// Create Individual Display
+function createPokemon(data,isWinner) {
+    const pokemon = document.createElement("div");
+    pokemon.className = "pokemon";
+
+    //Create sprite image
+    const sprite = document.createElement("img");
+    sprite.setAttribute("src", data.sprite.front_default);
+    sprite.setAttribute("alt", data.name);
+
+    //Create Pokemon Name
+    const nameElement = document.createElement("h3");
+    nameElement.textContent = dataname;
+
+    //Highlight Winner
+    if (isWinner) {
+        nameElement.stylecolor = "green";
+    }
+
+    //Create Pokemon Types
+    const stats = document.createElement("p");
+    stats.textContent = `Total Stats: ${getTotalStats(data)}`;
+
+    // Add elements to container
+    pokemon.appendChild(sprite);
+    pokemon.appendChild(nameElement);
+    pokemon.appendChild(types);
+    pokemon.appendChild(stats);
+
+    return pokemon;
+}
+
+//Create battle 

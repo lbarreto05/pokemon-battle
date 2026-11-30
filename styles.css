@@ -82,3 +82,60 @@ button:hover {
     flex-direction: column;
     gap: 15px;
 }
+
+/*Battle Cards*/
+.battle-card {
+    background-color: grey;
+    color: aliceblue;
+    border: 3px solid #ffcb05;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/*Battle result */
+.battle-result {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/*Container for both Pokemon*/
+.pokemon-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+/* Individual Pokemon Info*/
+.pokemon {
+    text-align: center;
+    flex: 1;
+}
+
+.pokemon h3 {
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.pokemon p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+/* Pokemon Sprites */
+.pokemon img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* Remove Battle*/
+.remove-button {
+    background-color: #c0392b;
+    color: white;
+    display: block;
+    margin-left: auto;
+    margin-top: 15px
+}
